@@ -4,9 +4,9 @@ Projeto final de Estrutura de Dados 2 — Engenharia de Software, 5º período, 
 
 ## Integrantes
 
-- Wayser Henrique de Faria Lopes — matrícula a informar
-- Pedro Marques — matrícula a informar
-- Jhonathan Batista — matrícula a informar
+- Wayser Henrique de Faria Lopes — 24207SFT043
+- Jhonathan Batista Faria — 24207SFT042
+- Pedro Marques Moura — 24207SFT007
 
 Estrutura escolhida pelo grupo: BST. Confirmar a atribuição com o professor e completar as matrículas e os nomes conforme o registro acadêmico.
 
