@@ -86,7 +86,7 @@ REGISTRO DE VERIFICAÇÃO FUNCIONAL E MANUAL (Seção 12.3 — DOCUMENTACAO.md)
 ================================================================================
 Data da revisão: 30/11/2026
 Escopo: Auditoria funcional completa (RF01-RF12, RNF01-RNF12) e roteiro 11.4-11.10
-Navegador (execução visual local): [PREENCHER: ex. Chrome / Edge / Firefox + versão]
+Navegador utilizado: Google Chrome — Windows 11, execução local e via GitHub Pages.
 
 1. ROTEIRO FUNCIONAL (Seções 11.4 a 11.10)
 --------------------------------------------------------------------------------
@@ -119,11 +119,11 @@ Navegador (execução visual local): [PREENCHER: ex. Chrome / Edge / Firefox + v
 [OK - código/testes] RF08 / 11.9 Árvore degenerada
   - Inserir 1, 2, 3, 4, 5 em sequência resulta em altura = 4 (n - 1).
 
-[PENDENTE CONFIRMAÇÃO VISUAL NO NAVEGADOR] RF09 Visualização SVG e layout responsivo
-  - Código verificado: coordenadas em-ordem sem sobreposição, arestas com rótulos
-    E e D, tooltip (<title>) com código/nome/preço, destaque verde na busca,
-    rolagem horizontal/vertical e media query para telas <= 700px.
-  - Status visual no navegador: [OK / FALHA]
+[OK - VERIFICAÇÃO VISUAL] RF09 Visualização SVG e layout responsivo
+  - Código verificado: coordenadas em-ordem sem sobreposição, arestas com rótulos E e D, informações dos produtos, destaque na busca e rolagem da árvore.
+  - Sistema testado no computador e no celular.
+  - Layout responsivo com funcionamento confirmado.
+  - Status visual no navegador: OK.
 
 [OK - código/testes] RF10-RF12 / 11.10 Exemplo, limpeza e persistência
   - Carregar exemplo pede confirmação apenas quando já há produtos.
