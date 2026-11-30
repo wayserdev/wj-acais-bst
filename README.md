@@ -8,7 +8,13 @@ Projeto final de Estrutura de Dados 2 — Engenharia de Software, 5º período, 
 - Jhonathan Batista Faria — 24207SFT042
 - Pedro Marques Moura — 24207SFT007
 
-Estrutura escolhida pelo grupo: BST. Confirmar a atribuição com o professor e completar as matrículas e os nomes conforme o registro acadêmico.
+**Estrutura escolhida pelo grupo:** Árvore Binária de Busca (BST).
+
+**Linguagens utilizadas:** HTML, CSS e JavaScript.
+
+## Acesso ao sistema online
+
+[Acessar o sistema WJ Açaís](https://wayserdev.github.io/wj-acais-bst/)
 
 ## Problema e solução
 
