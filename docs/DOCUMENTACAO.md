@@ -6,9 +6,9 @@ Professor: Vinícius Martinez de Oliveira
 
 | Integrante | Matrícula |
 |---|---|
-| Wayser Henrique de Faria Lopes | *a informar* |
-| Pedro Marques | *a informar* |
-| Jhonathan Batista | *a informar* |
+| Wayser Henrique de Faria Lopes | *24207SFT043* |
+| Pedro Marques Moura | *24207SFT007* |
+| Jhonathan Batista Faria | *24207SFT042* |
 
 Estrutura de dados: **Árvore Binária de Busca (BST)**. *A atribuição pelo professor ainda precisa ser confirmada.*
 
