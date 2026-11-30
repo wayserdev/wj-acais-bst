@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: estrutura vazia sem exceções
+ok 1 - estrutura vazia sem exceções
+  ---
+  duration_ms: 1.254149
+  type: 'test'
+  ...
+# Subtest: inserção ordenada, busca, duplicidade e chave inválida
+ok 2 - inserção ordenada, busca, duplicidade e chave inválida
+  ---
+  duration_ms: 0.45576
+  type: 'test'
+  ...
+# Subtest: três percursos, mínimo, máximo e altura
+ok 3 - três percursos, mínimo, máximo e altura
+  ---
+  duration_ms: 0.305442
+  type: 'test'
+  ...
+# Subtest: remoção de folha
+ok 4 - remoção de folha
+  ---
+  duration_ms: 0.864438
+  type: 'test'
+  ...
+# Subtest: remoção com um filho à esquerda ou à direita
+ok 5 - remoção com um filho à esquerda ou à direita
+  ---
+  duration_ms: 0.193432
+  type: 'test'
+  ...
+# Subtest: remoção de raiz com dois filhos e sucessor que possui filho
+ok 6 - remoção de raiz com dois filhos e sucessor que possui filho
+  ---
+  duration_ms: 0.168365
+  type: 'test'
+  ...
+# Subtest: remoção com sucessor direto e raiz com zero ou um filho
+ok 7 - remoção com sucessor direto e raiz com zero ou um filho
+  ---
+  duration_ms: 0.199672
+  type: 'test'
+  ...
+# Subtest: árvore degenerada e altura em arestas
+ok 8 - árvore degenerada e altura em arestas
+  ---
+  duration_ms: 0.199422
+  type: 'test'
+  ...
+# Subtest: validação de dados digitados
+ok 9 - validação de dados digitados
+  ---
+  duration_ms: 0.961165
+  type: 'test'
+  ...
+# Subtest: persistência restaura a topologia e permite limpar
+ok 10 - persistência restaura a topologia e permite limpar
+  ---
+  duration_ms: 0.655723
+  type: 'test'
+  ...
+# Subtest: falha de armazenamento e dados corrompidos não causam crash
+ok 11 - falha de armazenamento e dados corrompidos não causam crash
+  ---
+  duration_ms: 0.291872
+  type: 'test'
+  ...
+# Subtest: sequência de operações mantém ordenação e quantidade
+ok 12 - sequência de operações mantém ordenação e quantidade
+  ---
+  duration_ms: 0.35671
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.467289
+
+================================================================================
+REGISTRO DE VERIFICAÇÃO FUNCIONAL E MANUAL (Seção 12.3 — DOCUMENTACAO.md)
+================================================================================
+Data da revisão: 30/11/2026
+Escopo: Auditoria funcional completa (RF01-RF12, RNF01-RNF12) e roteiro 11.4-11.10
+Navegador (execução visual local): [PREENCHER: ex. Chrome / Edge / Firefox + versão]
+
+1. ROTEIRO FUNCIONAL (Seções 11.4 a 11.10)
+--------------------------------------------------------------------------------
+[OK - código/testes] RF01 / 11.4 Cadastrar produto
+  - Inserção de código 90 ("Açaí especial", R$ 25,00) atualiza árvore, tabela,
+    indicadores e limpa o formulário.
+  - Entradas inválidas (código <= 0, não numérico, repetido, nome vazio/>80 chars,
+    preço negativo ou com >2 casas) exibem mensagem de erro sem alterar a BST.
+
+[OK - código/testes] RF02 / 11.5 Buscar produto
+  - Busca por código existente exibe "código — nome — R$ valor" em #resultado,
+    destaca nó no SVG (#e0f0ad) e linha da tabela (.highlight).
+  - Busca inexistente exibe "Código X não encontrado." e mensagem de erro.
+
+[OK - código/testes] RF03 / 11.6 e 11.8 Remover produto (3 casos)
+  - Exemplo [50, 30, 70, 20, 40, 60, 80]:
+    1) Remover 20 (folha)          -> em-ordem [30, 40, 50, 60, 70, 80], raiz 50, total 6
+    2) Remover 30 (1 filho: 40)    -> em-ordem [40, 50, 60, 70, 80], raiz 50, total 5
+    3) Remover 50 (2 filhos -> 60) -> em-ordem [40, 60, 70, 80], raiz 60, total 4
+    4) Buscar 50 após remoção      -> não encontrado
+  - Código inexistente não abre caixa de confirmação.
+  - Cancelar confirmação mantém o catálogo inalterado.
+
+[OK - código/testes] RF04-RF08 / 11.7 Percursos e indicadores (dados de exemplo)
+  - Indicadores: total = 7, altura = 2, mínimo = 20, máximo = 80.
+  - Em-ordem:  20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 80
+  - Pré-ordem: 50 -> 30 -> 20 -> 40 -> 70 -> 60 -> 80
+  - Pós-ordem: 20 -> 40 -> 30 -> 60 -> 80 -> 70 -> 50
+
+[OK - código/testes] RF08 / 11.9 Árvore degenerada
+  - Inserir 1, 2, 3, 4, 5 em sequência resulta em altura = 4 (n - 1).
+
+[PENDENTE CONFIRMAÇÃO VISUAL NO NAVEGADOR] RF09 Visualização SVG e layout responsivo
+  - Código verificado: coordenadas em-ordem sem sobreposição, arestas com rótulos
+    E e D, tooltip (<title>) com código/nome/preço, destaque verde na busca,
+    rolagem horizontal/vertical e media query para telas <= 700px.
+  - Status visual no navegador: [OK / FALHA]
+
+[OK - código/testes] RF10-RF12 / 11.10 Exemplo, limpeza e persistência
+  - Carregar exemplo pede confirmação apenas quando já há produtos.
+  - Limpar catálogo pede confirmação, zera total, altura = -1, min/max = "—".
+  - Persistência em localStorage (chave "wj-bst-v1") em pré-ordem preserva a
+    topologia ao recarregar; falhas de storage ou JSON corrompido não causam crash.
+
+2. RESULTADO CONSOLIDADO E OBSERVAÇÕES
+--------------------------------------------------------------------------------
+- Testes automatizados (tests/bst.test.js): 12/12 aprovados (0 falhas).
+- Auditoria de requisitos RF01-RF12 e RNF01-RNF12: 0 falhas críticas encontradas.
+- Pontos de melhoria não bloqueantes identificados:
+  1) Comprimir assets/logo-wj-acais.png (atualmente ~1,61 MB para exibição em 72x72px).
+  2) Limpar o campo #consulta após remoção bem-sucedida.
+  3) Opcionalmente evitar window.confirm ao clicar em "Limpar catálogo" já vazio.
+  4) Limitações L1-L7 já documentadas na seção 13 de docs/DOCUMENTACAO.md.
